@@ -53,12 +53,33 @@ search_box.send_keys(Keys.ENTER)
 #filtre kısmına basıcaz
 driver.find_element(By.XPATH, "//span[text()='Sıralama ölçütü:']").click()
 #bu da en çok satanları açması için
-driver.find_element(By.ID,"s-result-sort-select_5").click()
+driver.find_element(By.ID,"s-result-sort-select_5").click() 
+
+
+WebDriverWait(driver, 20).until(
+    EC.presence_of_element_located((By.XPATH, "//div[@data-component-type='s-search-result']"))
+)
+
+products = driver.find_elements(By.XPATH, "//div[@data-component-type='s-search-result']")
+
+for p in products[:10]:  # ilk 10 ürün
+    try:
+        product_name = p.find_element(By.TAG_NAME, "h2").text
+    except:
+        product_name = "İsim bulunamadı"
+
+    try:
+        product_price = p.find_element(By.XPATH, ".//span[@class='a-price-whole']").text
+    except:
+        product_price = "Fiyat yok"
+
+    print("Ürün Adı:", product_name)
+    print("Ürün Fiyatı:", product_price)
+    print("------")
 
 
 
-
-
+   
 
 
 
